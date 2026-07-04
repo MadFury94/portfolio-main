@@ -15,8 +15,8 @@ function MobileProject() {
     >
       <div className="text-center grid items-center justify-center place-items-center">
         <span className="text-secondary dark:text-white font-[700] leading-[30px] md:leading-[50px] text-[24px] md:text-[35px]">
-          <p className="text-primary dark:text-gray">I build things that</p>{" "}
-          solve real problems
+          <p className="text-primary dark:text-gray">Things I've shipped</p>{" "}
+          and built.
         </span>
 
         <p className="text-[14px] md:text-[20px] leading-[24px] md:leading-[35px] text-para dark:text-gray word-break mt-[24px] md:w-[550px] w-[350px] whitespace-no-wrap">
