@@ -38,10 +38,13 @@ const Herocontact = () => {
         <span className="text-secondary dark:text-gray font-bold">remote</span>{" "}
         and{" "}
         <span className="text-secondary dark:text-gray font-bold">
-          onsite full-time,
+          onsite
         </span>{" "}
-        part-time, and contract frontend web development or WordPress support{" "}
-        <span className="text-secondary dark:text-gray font-bold">jobs.</span>
+        full-time, part-time, and contract roles in fullstack web development,
+        WordPress systems engineering, or{" "}
+        <span className="text-secondary dark:text-gray font-bold">
+          technical support.
+        </span>
       </p>
     </motion.div>
   );

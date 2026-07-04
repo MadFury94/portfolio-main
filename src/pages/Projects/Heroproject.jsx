@@ -4,8 +4,9 @@ import TextSpan from "../../components/TextSpan";
 import useAnimationHook from "../../components/useAnimationHook";
 
 const Heroproject = () => {
-  const header = "I love working on".split("");
-  const sentence = "fun projects".split("");
+  const header = "Things I've".split("");
+  const sentence = "shipped &".split("");
+  const word = "built.".split("");
   const controls = useAnimationHook();
 
   return (
@@ -15,7 +16,7 @@ const Heroproject = () => {
       exit={{ opacity: 0, transition: { ease: "easeInOut" } }}
       className="max-w-[500px]"
     >
-      <span className="text-primary dark:text-gray  lg:text-[48px] lg:leading-[64px] font-[700] w-[409px]">
+      <p className="text-primary dark:text-gray text-[48px] leading-[64px] font-[700]">
         {header.map((letter, index) => {
           return (
             <TextSpan key={index}>
@@ -23,7 +24,7 @@ const Heroproject = () => {
             </TextSpan>
           );
         })}
-      </span>
+      </p>
       <p className="name font-[700] leading-[64px] text-[48px] dark:text-white">
         {sentence.map((letter, index) => {
           return (
@@ -33,26 +34,32 @@ const Heroproject = () => {
           );
         })}
       </p>
+      <p className="name font-[700] leading-[64px] text-[48px] dark:text-white">
+        {word.map((letter, index) => {
+          return (
+            <TextSpan key={index}>
+              {letter === " " ? "\u00A0" : letter}
+            </TextSpan>
+          );
+        })}
+      </p>
       <p className="text-[16px] leading-[24px] text-primary dark:text-white lg:mt-[24px]">
-        In my leisure time, I enjoy{" "}
+        A selection of{" "}
         <span className="text-secondary dark:text-gray font-bold">
-          experimenting
+          headless WordPress builds,
         </span>{" "}
-        with and building things that I find personally{" "}
+        edge infrastructure projects, and{" "}
         <span className="text-secondary dark:text-gray font-bold">
-          interesting
+          React frontends
         </span>{" "}
-        or{" "}
-        <span className="text-secondary dark:text-gray font-bold">useful.</span>{" "}
-        A few examples of these projects can be found on my{" "}
+        I have shipped. More work, experiments, and{" "}
         <span className="text-secondary dark:text-gray font-bold">
-          GitHub page,
+          open source contributions
         </span>{" "}
-        where you can also find other{" "}
+        live on my{" "}
         <span className="text-secondary dark:text-gray font-bold">
-          miscellaneous creations
-        </span>{" "}
-        I have worked on.
+          GitHub page.
+        </span>
       </p>
 
       <div className="lg:mt-[32px]">

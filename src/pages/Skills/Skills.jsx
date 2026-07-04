@@ -1,10 +1,10 @@
 import React from "react";
 import { IoLogoHtml5 } from "react-icons/io";
 import { ImGit } from "react-icons/im";
-import { TbBrandNextjs, TbBrandNuxt } from "react-icons/tb";
-import { SiTypescript, SiTailwindcss } from "react-icons/si";
+import { TbBrandNextjs } from "react-icons/tb";
+import { SiTypescript, SiTailwindcss, SiPhp, SiWordpress, SiCloudflare } from "react-icons/si";
 import { IoLogoSass } from "react-icons/io";
-import { FaReact, FaVuejs, FaWordpress } from "react-icons/fa";
+import { FaReact } from "react-icons/fa";
 import { DiCss3Full, DiJavascript1 } from "react-icons/di";
 import { motion } from "framer-motion";
 import useAnimationHook from "../../components/useAnimationHook";
@@ -12,45 +12,33 @@ import { SkillsData } from "./MobileSkills";
 export const data = [
   {
     id: 1,
-    icons: <ImGit />,
-    text: "Git",
-    color: "#F05032",
-  },
-  {
-    id: 2,
     icons: <FaReact />,
     text: "React",
     color: "#60DAFB",
   },
   {
     id: 2,
-    icons: <FaVuejs />,
-    text: "Vue",
-    color: "#3FB581",
+    icons: <TbBrandNextjs />,
+    text: "Next.js",
+    color: "#111",
   },
   {
-    id: 2,
-    icons: <FaWordpress />,
+    id: 3,
+    icons: <SiWordpress />,
     text: "WordPress",
     color: "#2995BE",
   },
   {
-    id: 3,
-    icons: <SiTailwindcss />,
-    text: "Tailwind",
-    color: "#07B7D4",
-  },
-  {
     id: 4,
-    icons: <IoLogoHtml5 />,
-    text: "HTML",
-    color: "#F16529",
+    icons: <SiPhp />,
+    text: "PHP",
+    color: "#8892BE",
   },
   {
     id: 5,
-    icons: <DiCss3Full />,
-    text: "CSS",
-    color: "#2965F1",
+    icons: <SiTypescript />,
+    text: "TypeScript",
+    color: "#3074C0",
   },
   {
     id: 6,
@@ -60,27 +48,39 @@ export const data = [
   },
   {
     id: 7,
-    icons: <SiTypescript />,
-    text: "TypeScript",
-    color: "#3074C0",
+    icons: <SiTailwindcss />,
+    text: "Tailwind",
+    color: "#07B7D4",
   },
   {
     id: 8,
+    icons: <SiCloudflare />,
+    text: "Cloudflare",
+    color: "#F48120",
+  },
+  {
+    id: 9,
+    icons: <IoLogoHtml5 />,
+    text: "HTML5",
+    color: "#F16529",
+  },
+  {
+    id: 10,
+    icons: <DiCss3Full />,
+    text: "CSS3",
+    color: "#2965F1",
+  },
+  {
+    id: 11,
     icons: <IoLogoSass />,
     text: "Sass",
     color: "#C76494",
   },
   {
-    id: 9,
-    icons: <TbBrandNextjs />,
-    text: "NextJS",
-    color: "#111",
-  },
-  {
-    id: 9,
-    icons: <TbBrandNuxt />,
-    text: "NuxtJS",
-    color: "#2D485D",
+    id: 12,
+    icons: <ImGit />,
+    text: "Git",
+    color: "#F05032",
   },
 ];
 const Skills = () => {

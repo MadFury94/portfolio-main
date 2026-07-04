@@ -7,122 +7,63 @@ const About = () => {
 
   const initals = [
     {
-      id: 2,
-      text: "FE",
-      data: [
-        {
-          id: 1,
-          txt: "F",
-        },
-        {
-          id: 2,
-          txt: "R",
-        },
-        {
-          id: 3,
-          txt: "O",
-        },
-        {
-          id: 4,
-          txt: "N",
-        },
-        {
-          id: 5,
-          txt: "T",
-        },
-        {
-          id: 6,
-          txt: "E",
-        },
-        {
-          id: 7,
-          txt: "N",
-        },
-        {
-          id: 8,
-          txt: "D",
-        },
-      ],
-    },
-
-    {
       id: 1,
       text: "BW",
       data: [
-        {
-          id: 1,
-          txt: "B",
-        },
-        {
-          id: 2,
-          txt: "R",
-        },
-        {
-          id: 3,
-          txt: "I",
-        },
-        {
-          id: 4,
-          txt: "A",
-        },
-        {
-          id: 5,
-          txt: "N",
-        },
-        {
-          id: 6,
-          txt: "W",
-        },
-        {
-          id: 7,
-          txt: "E",
-        },
-        {
-          id: 8,
-          txt: "B",
-        },
+        { id: 1, txt: "B" },
+        { id: 2, txt: "R" },
+        { id: 3, txt: "I" },
+        { id: 4, txt: "A" },
+        { id: 5, txt: "N" },
+        { id: 6, txt: "W" },
+        { id: 7, txt: "E" },
+        { id: 8, txt: "B" },
+      ],
+    },
+    {
+      id: 2,
+      text: "FS",
+      data: [
+        { id: 1, txt: "F" },
+        { id: 2, txt: "U" },
+        { id: 3, txt: "L" },
+        { id: 4, txt: "L" },
+        { id: 5, txt: "S" },
+        { id: 6, txt: "T" },
+        { id: 7, txt: "A" },
+        { id: 8, txt: "C" },
+        { id: 9, txt: "K" },
       ],
     },
     {
       id: 3,
       text: "WP",
       data: [
-        {
-          id: 1,
-          txt: "W",
-        },
-        {
-          id: 2,
-          txt: "O",
-        },
-        {
-          id: 3,
-          txt: "R",
-        },
-        {
-          id: 4,
-          txt: "D",
-        },
-        {
-          id: 5,
-          txt: "P",
-        },
-        {
-          id: 6,
-          txt: "R",
-        },
-        {
-          id: 7,
-          txt: "E",
-        },
-        {
-          id: 8,
-          txt: "S",
-        },
-        {
-          id: 8,
-          txt: "S",
-        },
+        { id: 1, txt: "W" },
+        { id: 2, txt: "O" },
+        { id: 3, txt: "R" },
+        { id: 4, txt: "D" },
+        { id: 5, txt: "P" },
+        { id: 6, txt: "R" },
+        { id: 7, txt: "E" },
+        { id: 8, txt: "S" },
+        { id: 9, txt: "S" },
+      ],
+    },
+    {
+      id: 4,
+      text: "CF",
+      data: [
+        { id: 1, txt: "C" },
+        { id: 2, txt: "L" },
+        { id: 3, txt: "O" },
+        { id: 4, txt: "U" },
+        { id: 5, txt: "D" },
+        { id: 6, txt: "F" },
+        { id: 7, txt: "L" },
+        { id: 8, txt: "A" },
+        { id: 9, txt: "R" },
+        { id: 10, txt: "E" },
       ],
     },
   ];

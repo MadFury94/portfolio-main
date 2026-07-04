@@ -34,29 +34,25 @@ function Heroabout() {
         })}
       </p>
 
-      <p className="text-[16px] leading-[26px] text-para dark:text-gray h-[192px] word-break mt-[24px] w-[500px]">
+      <p className="text-[16px] leading-[26px] text-para dark:text-gray word-break mt-[24px] w-[500px]">
         I am a{" "}
         <span className="text-secondary font-bold dark:text-white">
-          {" "}
-          Frontend developer(FE) and WordPress support(WP) specialist{" "}
+          Fullstack WordPress Developer and Support Engineer
         </span>{" "}
-        I have a strong background in creating visually appealing and{" "}
-        <span className="y font-bold dark:text-white">
-          {" "}
-          user-friendly web experiences. My experience includes{" "}
-          <span className="text-secondary font-bold dark:text-white">
-            {" "}
-            customizing WordPress themes and plugins
-          </span>{" "}
-          , optimizing website performance, and delivering top-tier technical
-          support
-        </span>{" "}
-        I am motivated to find a role where I can challenge myself{" "}
+        with over 8 years of experience building, debugging, and securing
+        complex web platforms. I specialize in{" "}
         <span className="text-secondary font-bold dark:text-white">
-          and provide value to website users.
+          headless CMS architectures
+        </span>
+        , pairing WordPress as a scalable content API with fast{" "}
+        <span className="text-secondary font-bold dark:text-white">
+          React and Next.js
         </span>{" "}
-        I am excited to bring my knowledge and experience to a team and
-        contribute to a company's success.
+        frontends. My work spans edge infrastructure configuration,{" "}
+        <span className="text-secondary font-bold dark:text-white">
+          Cloudflare deployments
+        </span>
+        , technical SEO, and enterprise-level support engineering.
       </p>
 
       <div className="mt-[60px]">

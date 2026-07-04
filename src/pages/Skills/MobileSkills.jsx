@@ -1,7 +1,8 @@
 import React from "react";
 import { IoLogoHtml5 } from "react-icons/io";
 import { ImGit } from "react-icons/im";
-import { SiTypescript, SiTailwindcss, SiNextdotjs } from "react-icons/si";
+import { TbBrandNextjs } from "react-icons/tb";
+import { SiTypescript, SiTailwindcss, SiPhp, SiWordpress, SiCloudflare } from "react-icons/si";
 import { IoLogoSass } from "react-icons/io";
 import { FaReact } from "react-icons/fa";
 import { DiCss3Full, DiJavascript1 } from "react-icons/di";
@@ -15,33 +16,33 @@ function MobileSkills() {
   const data = [
     {
       id: 1,
-      icons: <ImGit />,
-      text: "Git",
-      color: "#F05032",
-    },
-    {
-      id: 2,
       icons: <FaReact />,
       text: "React",
       color: "#60DAFB",
     },
     {
+      id: 2,
+      icons: <TbBrandNextjs />,
+      text: "Next.js",
+      color: "#111",
+    },
+    {
       id: 3,
-      icons: <SiTailwindcss />,
-      text: "Tailwind",
-      color: "#07B7D4",
+      icons: <SiWordpress />,
+      text: "WordPress",
+      color: "#2995BE",
     },
     {
       id: 4,
-      icons: <IoLogoHtml5 />,
-      text: "HTML",
-      color: "#F16529",
+      icons: <SiPhp />,
+      text: "PHP",
+      color: "#8892BE",
     },
     {
       id: 5,
-      icons: <DiCss3Full />,
-      text: "CSS",
-      color: "#2965F1",
+      icons: <SiTypescript />,
+      text: "TypeScript",
+      color: "#3074C0",
     },
     {
       id: 6,
@@ -51,21 +52,39 @@ function MobileSkills() {
     },
     {
       id: 7,
-      icons: <SiTypescript />,
-      text: "TypeScript",
-      color: "#3074C0",
+      icons: <SiTailwindcss />,
+      text: "Tailwind",
+      color: "#07B7D4",
     },
     {
       id: 8,
+      icons: <SiCloudflare />,
+      text: "Cloudflare",
+      color: "#F48120",
+    },
+    {
+      id: 9,
+      icons: <IoLogoHtml5 />,
+      text: "HTML5",
+      color: "#F16529",
+    },
+    {
+      id: 10,
+      icons: <DiCss3Full />,
+      text: "CSS3",
+      color: "#2965F1",
+    },
+    {
+      id: 11,
       icons: <IoLogoSass />,
       text: "Sass",
       color: "#C76494",
     },
     {
-      id: 9,
-      icons: <SiNextdotjs />,
-      text: "NextJS",
-      color: "#111",
+      id: 12,
+      icons: <ImGit />,
+      text: "Git",
+      color: "#F05032",
     },
   ];
 
@@ -78,37 +97,30 @@ function MobileSkills() {
     >
       <div className="grid justify-center items-center place-items-center text-center">
         <span className="text-primary dark:text-gray text-[24px] md:text-[35px] leading-[30px] md:leading-[50px] font-[700]">
-          I work with{" "}
+          I build with{" "}
           <p className="text-secondary dark:text-white">
-            Frontend Technologies & WordPress.
+            Headless CMS, React and Edge Tech.
           </p>
         </span>
 
         <p className="text-[14px] md:text-[20px] leading-[24px] md:leading-[35px] text-para dark:text-gray word-break mt-[24px] md:w-[550px] w-[350px] whitespace-no-wrap">
-          Here are some of the{" "}
+          Here are the{" "}
           <span className="text-secondary font-bold dark:text-white">
-            tools
+            tools and technologies
           </span>{" "}
-          i`ve worked with over the years, for my{" "}
+          I have used across{" "}
           <span className="text-secondary font-bold dark:text-white">
-            personal, professional
+            professional,
           </span>{" "}
-          and{" "}
+          personal, and{" "}
           <span className="text-secondary font-bold dark:text-white">
             open source
           </span>{" "}
-          projects. My{" "}
+          work. From headless WordPress APIs to{" "}
           <span className="text-secondary font-bold dark:text-white">
-            soft skills
+            Cloudflare edge deployments
           </span>{" "}
-          have also contributed majorly to my{" "}
-          <span className="text-secondary font-bold dark:text-white">
-            growth
-          </span>{" "}
-          and abilities{" "}
-          <span className="text-secondary font-bold dark:text-white">
-            professionally.
-          </span>
+          and modern React frontends.
         </p>
 
         <div className="mt-[28px] flex items-center justify-center">

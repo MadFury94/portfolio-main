@@ -15,32 +15,27 @@ function MobileProject() {
     >
       <div className="text-center grid items-center justify-center place-items-center">
         <span className="text-secondary dark:text-white font-[700] leading-[30px] md:leading-[50px] text-[24px] md:text-[35px]">
-          <p className="text-primary dark:text-gray">I love working on fun</p>{" "}
-          Projects
+          <p className="text-primary dark:text-gray">I build things that</p>{" "}
+          solve real problems
         </span>
 
         <p className="text-[14px] md:text-[20px] leading-[24px] md:leading-[35px] text-para dark:text-gray word-break mt-[24px] md:w-[550px] w-[350px] whitespace-no-wrap">
-          In my free time, I enjoy{" "}
+          A selection of{" "}
           <span className="text-secondary dark:text-white font-bold">
-            experimenting
+            headless WordPress builds,
           </span>{" "}
-          with and building things that I find personally{" "}
+          edge infrastructure projects, and{" "}
           <span className="text-secondary dark:text-white font-bold">
-            interesting
+            React frontends
           </span>{" "}
-          or{" "}
+          I have shipped. More work and{" "}
           <span className="text-secondary dark:text-white font-bold">
-            solving WordPress issues.
+            open source contributions
           </span>{" "}
-          A few examples of these projects can be found on my{" "}
+          live on my{" "}
           <span className="text-secondary dark:text-white font-bold">
-            GitHub page,
-          </span>{" "}
-          where you can also find other{" "}
-          <span className="text-secondary dark:text-white font-bold">
-            miscellaneous creations
-          </span>{" "}
-          I have worked on.
+            GitHub page.
+          </span>
         </p>
 
         <div className="mt-[28px] flex items-center justify-center">

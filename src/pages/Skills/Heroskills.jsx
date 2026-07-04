@@ -4,9 +4,9 @@ import useAnimationHook from "../../components/useAnimationHook";
 import ResumeButton from "../../components/ResumeButton";
 
 const Heroskills = () => {
-  const header = "I work with".split("");
-  const sentence = "Frontend Tech".split("");
-  const word = "and WordPress".split("");
+  const header = "I build with".split("");
+  const sentence = "Headless CMS".split("");
+  const word = "and Edge Tech".split("");
   const controls = useAnimationHook();
 
   return (
@@ -45,17 +45,18 @@ const Heroskills = () => {
       </p>
 
       <p className="text-[16px] leading-[24px] dark:text-gray text-primary mt-[24px]">
-        Here are some of the{" "}
-        <span className="text-secondary font-bold dark:text-white">tools</span>{" "}
-        i&apos;ve worked with over the years, for my{" "}
-        <span className="text-secondary font-bold dark:text-white">
-          personal, professional
-        </span>{" "}
-        and{" "}
+        Here are the{" "}
+        <span className="text-secondary font-bold dark:text-white">tools and technologies</span>{" "}
+        I have used across{" "}
+        <span className="text-secondary font-bold dark:text-white">professional,</span>{" "}
+        personal, and{" "}
         <span className="text-secondary font-bold dark:text-white">
           open source
         </span>{" "}
-        projects.
+        work. From headless WordPress APIs to edge infrastructure and{" "}
+        <span className="text-secondary font-bold dark:text-white">
+          Cloudflare deployments.
+        </span>
       </p>
 
       <div className="mt-[32px]">

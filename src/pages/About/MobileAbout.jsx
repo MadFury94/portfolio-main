@@ -22,26 +22,22 @@ function MobileAbout() {
         <p className="m-5 text-[14px] md:text-[20px] leading-[24px] md:leading-[35px] text-para dark:text-gray word-break mt-[24px] md:w-3/5 whitespace-no-wrap">
           I am a{" "}
           <span className="text-secondary font-bold dark:text-white">
-            {" "}
-            Frontend developer(FE) and WordPress support(WP) specialist{" "}
+            Fullstack WordPress Developer and Support Engineer
           </span>{" "}
-          I have a strong background in creating visually appealing and{" "}
-          <span className="y font-bold dark:text-white">
-            {" "}
-            user-friendly web experiences. My experience includes{" "}
-            <span className="text-secondary font-bold dark:text-white">
-              {" "}
-              customizing WordPress themes and plugins
-            </span>{" "}
-            , optimizing website performance, and delivering top-tier technical
-            support
-          </span>{" "}
-          I am motivated to find a role where I can challenge myself{" "}
+          with over 8 years of experience building, debugging, and securing
+          complex web platforms. I specialize in{" "}
           <span className="text-secondary font-bold dark:text-white">
-            and provide value to website users.
+            headless CMS architectures
+          </span>
+          , pairing WordPress with fast{" "}
+          <span className="text-secondary font-bold dark:text-white">
+            React and Next.js
           </span>{" "}
-          I am excited to bring my knowledge and experience to a team and
-          contribute to a company's success.
+          frontends. My work spans{" "}
+          <span className="text-secondary font-bold dark:text-white">
+            Cloudflare edge deployments
+          </span>
+          , technical SEO, and enterprise-level support engineering.
         </p>
       </div>
 

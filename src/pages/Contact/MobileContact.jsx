@@ -64,7 +64,12 @@ function MobileContact() {
           <span className="text-secondary dark:text-gray font-bold">
             onsite full-time, part-time
           </span>{" "}
-          roles. If you've got anything you think I'd be interested in then{" "}
+          and contract roles in fullstack web development, WordPress systems
+          engineering, or{" "}
+          <span className="text-secondary dark:text-gray font-bold">
+            technical support.
+          </span>{" "}
+          If you have something you think I would be a good fit for,{" "}
           <span className="text-secondary dark:text-gray font-bold">
             fill the form.
           </span>
