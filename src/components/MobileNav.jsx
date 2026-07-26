@@ -23,11 +23,16 @@ function MobileNav() {
     },
     {
       id: 3,
+      text: "EXPERIENCE",
+      path: "/experience",
+    },
+    {
+      id: 4,
       text: "PROJECTS",
       path: "/projects",
     },
     {
-      id: 4,
+      id: 5,
       text: "CONTACT",
       path: "contact",
     },

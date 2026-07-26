@@ -4,14 +4,14 @@ const Navbar = () => {
   const navItems = [
     { name: "About", path: "/" },
     { name: "Skills", path: "/skills" },
+    { name: "Experience", path: "/experience" },
     { name: "Projects", path: "/projects" },
-
     { name: "Contact", path: "/contact" },
   ];
   return (
     <div className="fixed left-0 md:left-6 top-0 z-50 h-screen flex flex-col items-center justify-between">
       <div className="w-0.5 h-24 dark:bg-resume bg-secondary"></div>
-      <ul className="h-80 gap-5 w-full dark:text-resume text-secondary flex flex-col justify-between items-center">
+      <ul className="h-[420px] gap-5 w-full dark:text-resume text-secondary flex flex-col justify-between items-center">
         {navItems.map((item, index) => (
           <li key={index} className="list-none -rotate-90">
             {item.external ? (

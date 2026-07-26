@@ -7,12 +7,14 @@ import Footer from "./components/Footer";
 import MobileNav from "./components/MobileNav";
 const AboutPage = lazy(() => import("./pages/About/AboutPage"));
 const SkillsPage = lazy(() => import("./pages/Skills/SkillsPage"));
+const ExperiencePage = lazy(() => import("./pages/Experience/ExperiencePage"));
 const ProjectPage = lazy(() => import("./pages/Projects/ProjectPage"));
 const ContactPage = lazy(() => import("./pages/Contact/ContactPage"));
 
 const MobileAbout = lazy(() => import("./pages/About/MobileAbout"));
 const MobileProject = lazy(() => import("./pages/Projects/MobileProject"));
 const MobileSkills = lazy(() => import("./pages/Skills/MobileSkills"));
+const MobileExperience = lazy(() => import("./pages/Experience/MobileExperience"));
 const MobileContact = lazy(() => import("./pages/Contact/MobileContact"));
 
 import UseDarkmode from "./components/useDarkmode";
@@ -51,6 +53,14 @@ function App() {
                 element={
                   <Suspense fallback={<Loading />}>
                     <SkillsPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/experience"
+                element={
+                  <Suspense fallback={<Loading />}>
+                    <ExperiencePage />
                   </Suspense>
                 }
               />
@@ -112,6 +122,14 @@ function App() {
             element={
               <Suspense fallback={<Loading />}>
                 <MobileSkills />
+              </Suspense>
+            }
+          />
+          <Route
+            path="experience"
+            element={
+              <Suspense fallback={<Loading />}>
+                <MobileExperience />
               </Suspense>
             }
           />
