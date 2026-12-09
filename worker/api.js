@@ -136,6 +136,29 @@ export default {
             .run();
           return json({ ok: true }, 200, { "Set-Cookie": cookie("", 0) });
         }
+        if (pathname === "/api/admin/upload-resume" && request.method === "POST") {
+          const contentType = request.headers.get("Content-Type") || "";
+          if (!contentType.includes("multipart/form-data"))
+            return json({ error: "Expected multipart/form-data" }, 400);
+          const formData = await request.formData();
+          const file = formData.get("file");
+          if (!file || typeof file === "string")
+            return json({ error: "No file provided" }, 400);
+          if (file.size > 5 * 1024 * 1024)
+            return json({ error: "File too large. Maximum 5 MB." }, 400);
+          if (!file.type.includes("pdf"))
+            return json({ error: "Only PDF files are accepted." }, 400);
+          const buffer = await file.arrayBuffer();
+          const bytes = new Uint8Array(buffer);
+          let binary = "";
+          for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+          const base64 = btoa(binary);
+          const filename = file.name.replace(/[^a-zA-Z0-9.\-_ ]/g, "");
+          await env.DB.prepare(
+            "INSERT OR REPLACE INTO resume_file(id, filename, data, updated_at) VALUES (1, ?, ?, CURRENT_TIMESTAMP)"
+          ).bind(filename, base64).run();
+          return json({ ok: true, filename, url: "/resume.pdf" });
+        }
         if (pathname === "/api/admin/content" && request.method === "PUT") {
           let input, content;
           try {
@@ -162,6 +185,20 @@ export default {
           return json({ content, ...row });
         }
         return json({ error: "Not found" }, 404);
+      }
+      if (pathname === "/resume.pdf") {
+        const row = await env.DB.prepare("SELECT filename, data FROM resume_file WHERE id=1").first();
+        if (!row) return new Response("No resume uploaded", { status: 404 });
+        const binary = atob(row.data);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new Response(bytes, {
+          headers: {
+            "Content-Type": "application/pdf",
+            "Content-Disposition": `inline; filename="${row.filename}"`,
+            "Cache-Control": "no-store",
+          },
+        });
       }
       if (["/api/content", "/api/projects"].includes(pathname)) {
         if (request.method !== "GET")

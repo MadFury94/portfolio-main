@@ -16,6 +16,9 @@ export class PortfolioStore extends DurableObject {
       "CREATE TABLE IF NOT EXISTS login_attempts (ip_hash TEXT PRIMARY KEY,attempts INTEGER NOT NULL,reset_at INTEGER NOT NULL)"
     );
     sql.exec(
+      "CREATE TABLE IF NOT EXISTS resume_file (id INTEGER PRIMARY KEY CHECK(id=1), filename TEXT NOT NULL, data TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"
+    );
+    sql.exec(
       "INSERT OR IGNORE INTO portfolio(id,data) VALUES (1,?)",
       JSON.stringify(defaults)
     );
@@ -59,6 +62,8 @@ export default {
         { status: "ok" },
         { headers: { "Cache-Control": "no-store" } }
       );
+    if (path === "/resume.pdf")
+      return env.CONTENT.getByName("portfolio").fetch(request);
     if (path === "/api" || path.startsWith("/api/"))
       return env.CONTENT.getByName("portfolio").fetch(request);
     return env.ASSETS.fetch(request);
