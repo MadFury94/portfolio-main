@@ -18,6 +18,7 @@ const JournalPage = lazy(() => import("./pages/Journal/Journal").then(m => ({ de
 const JournalArticlePage = lazy(() => import("./pages/Journal/Journal").then(m => ({ default: m.JournalArticle })));
 const ProjectDetail = lazy(() => import("./pages/Projects/ProjectDetail"));
 const ProjectDetailPage = lazy(() => import("./pages/Projects/ProjectDetailPage"));
+const Admin = lazy(() => import("./admin/Admin"));
 import UseDarkmode from "./components/useDarkmode";
 import Error404 from "./pages/Error404";
 
@@ -31,6 +32,14 @@ function Loading() {
 
 function App() {
   const location = useLocation();
+
+  if (location.pathname === '/admin' || location.pathname.startsWith('/admin/')) {
+    return (
+      <Suspense fallback={<p style={{padding:'2rem'}}>Opening portfolio studio…</p>}>
+        <Admin />
+      </Suspense>
+    );
+  }
   return (
     <>
       {/* Large screen */}

@@ -13,6 +13,9 @@ export default defineConfig({
       '/api': {
         target: 'http://127.0.0.1:8789',
         changeOrigin: true,
+        headers: {
+          origin: 'http://127.0.0.1:8789',
+        },
       },
     },
   },
