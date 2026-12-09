@@ -1,0 +1,14 @@
+﻿import {chromium} from '@playwright/test';
+import fs from 'node:fs';import path from 'node:path';import http from 'node:http';
+const browser=await chromium.launch({headless:true});
+for(const [name,url] of (process.argv.includes('--diagnostic-only')?[]:[['katalyst','https://wp.katalyst.tech'],['sureodds','https://sureodds.ng'],['cognigym','https://cogniskillsleh.com/cognigym-test']])){
+ const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+ try {const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});await page.waitForTimeout(2500);await page.screenshot({path:`public/work/${name}.jpg`,type:'jpeg',quality:82});console.log(name,r.status(),await page.title());}catch(e){console.log(name,e.message.slice(0,150));}finally{await page.close();}
+}
+const root=path.resolve('D:/My Web Sites/ai-diagnostic-bridge/dashboard/dist');
+const server=http.createServer((req,res)=>{let file=path.join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root)||!fs.existsSync(file)||fs.statSync(file).isDirectory())file=path.join(root,'index.html');res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':file.endsWith('.png')?'image/png':file.endsWith('.svg')?'image/svg+xml':'text/html');res.end(fs.readFileSync(file));});
+await new Promise(r=>server.listen(8891,'127.0.0.1',r));
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const envelope={success:true,check:{id:'site',status:'ok',timestamp:new Date().toISOString()},findings:[],metadata:{plugins:[],total:0}};
+await page.route('**/api/**',route=>{const pathname=new URL(route.request().url()).pathname;let data={ok:true};if(pathname.endsWith('/connection'))data={id:'demo',name:'Portfolio demo site',url:'https://example.com',configured:true,verified_at:new Date().toISOString()};else if(pathname.endsWith('/scan'))data={site:envelope,posts:[{post_id:1,title:'Example homepage',post_type:'page',findings:[{id:'demo-title',severity:'low',category:'seo',title:'Review the page title',message:'Demonstration finding, not a client incident.',evidence:{},source:'seo'}],check:{status:'warning'},metadata:{}}],total:1,incomplete:false,scannedAt:new Date().toISOString()};else if(pathname.endsWith('/operations'))data={enabled:true,observations:[]};else if(pathname.includes('/bridge/'))data=envelope;return route.fulfill({json:data});});
+try{await page.goto('http://127.0.0.1:8891',{waitUntil:'networkidle'});await page.getByRole('heading',{name:'Portfolio demo site',exact:true}).waitFor({timeout:30000});await page.waitForTimeout(1500);await page.screenshot({path:'public/work/diagnostic.jpg',type:'jpeg',quality:85});console.log('diagnostic: actual compiled UI with synthetic, clearly labelled example data');}finally{await page.close();await browser.close();server.close();}

@@ -34,6 +34,7 @@ body {
   text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 40px #fff, 0 0 80px #fff,
     0 0 120px #fff;
 }
+
 @media (hover: hover) and (pointer: fine) {
   .navtext a:not(.active):hover::before {
     left: 0;
@@ -67,16 +68,11 @@ span {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: radial-gradient(
-        var(--r1) var(--r2) at top,
-        #0000 79.5%,
-        #03030d 80%
-      )
-      center left,
-    radial-gradient(var(--r1) var(--r2) at bottom, #03030d 79.5%, #0000 80%)
-      center center,
-    radial-gradient(var(--r1) var(--r2) at top, #0000 79.5%, #03030d 80%) center
-      right,
+  background: radial-gradient(var(--r1) var(--r2) at top,
+      #0000 79.5%,
+      #03030d 80%) center left,
+    radial-gradient(var(--r1) var(--r2) at bottom, #03030d 79.5%, #0000 80%) center center,
+    radial-gradient(var(--r1) var(--r2) at top, #0000 79.5%, #03030d 80%) center right,
     #dfdfe6;
   background-size: 50.5% 220%;
   background-position: -100% 0%, 0% 0%, 100% 0%;
@@ -87,6 +83,7 @@ span {
 .loading {
   height: calc(100vh - 14rem);
 }
+
 @keyframes progress-mbj53w {
   33% {
     background-position: 0% 33%, 100% 33%, 200% 33%;
@@ -98,5 +95,407 @@ span {
 
   100% {
     background-position: 0% 100%, 100% 100%, 200% 100%;
+  }
+}
+
+/* ── Project Detail ── */
+.project-detail-page {
+  width: 100%;
+}
+
+.project-detail-back {
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 2rem;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.project-detail-back:hover {
+  opacity: 1;
+}
+
+.project-detail-header {
+  margin-bottom: 2rem;
+}
+
+.project-detail-category {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.project-detail-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.project-detail-description {
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 680px;
+  margin-bottom: 1.5rem;
+}
+
+.project-detail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 12px;
+}
+
+.project-detail-meta-label {
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  margin-right: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.project-detail-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.project-detail-tag {
+  font-size: 10px;
+  border: 1px solid #3a3a3a;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.project-detail-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.project-detail-cover {
+  margin-bottom: 2.5rem;
+}
+
+.project-detail-cover img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #3a3a3a;
+  max-height: 480px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.project-detail-caption {
+  font-size: 11px;
+  margin-top: 0.6rem;
+  line-height: 1.6;
+}
+
+.project-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.project-detail-section {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid #3a3a3a;
+}
+
+.project-detail-label {
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #878787;
+  padding-top: 3px;
+}
+
+.project-detail-body {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.project-detail-journal {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #3a3a3a;
+}
+
+.project-detail-journal-link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+
+.project-detail-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #3a3a3a;
+  font-size: 12px;
+  font-weight: 600;
+  padding-bottom: 3rem;
+}
+
+@media (max-width: 600px) {
+  .project-detail-page {
+    padding: 1rem;
+  }
+
+  .project-detail-section {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .project-detail-label {
+    padding-top: 0;
+  }
+
+  .project-detail-footer {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* ── Journal ── */
+.journal-page {
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  color: inherit;
+}
+
+.journal-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #3a3a3a;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.journal-filters>div {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.journal-filters button {
+  background: transparent;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.journal-filters button[aria-pressed="true"] {
+  background: #494949;
+  color: #f2f2f2;
+  border-color: #494949;
+}
+
+.journal-filters label {
+  font-size: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.journal-filters select {
+  padding: 6px 8px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 11px;
+  background: transparent;
+  color: inherit;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.note-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+.note-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-bottom: 1rem;
+  color: #878787;
+}
+
+.note-status {
+  padding: 3px 7px;
+  background: #2a2a2a;
+  border-radius: 3px;
+  font-size: 9px;
+}
+
+.note-status.in-progress {
+  color: #f0b429;
+}
+
+.note-status.completed {
+  color: #4caf7d;
+}
+
+.note-project {
+  font-size: 9px;
+  color: #878787;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.note-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.note-card>p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  color: #878787;
+}
+
+.note-card>a {
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.journal-empty {
+  padding: 3rem;
+  text-align: center;
+  border: 1px dashed #3a3a3a;
+  border-radius: 6px;
+  grid-column: 1 / -1;
+}
+
+.journal-empty button {
+  margin-top: 1rem;
+  padding: 10px 18px;
+  background: #494949;
+  color: #f2f2f2;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.journal-selection {
+  font-size: 12px;
+  margin-bottom: 1.5rem;
+}
+
+/* Article */
+.article-heading {
+  margin-bottom: 2rem;
+}
+
+.article-heading h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.article-heading>p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #878787;
+}
+
+.article-author {
+  font-size: 11px;
+  color: #878787;
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.article-cover img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+}
+
+.article-body {
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 800px;
+}
+
+.article-body h2 {
+  font-size: 1.5rem;
+  margin: 2rem 0 1rem;
+}
+
+.article-body p {
+  margin-bottom: 1rem;
+}
+
+.article-body a {
+  text-decoration: underline;
+}
+
+.article-body pre {
+  background: #1e1e1e;
+  padding: 1rem;
+  border-radius: 5px;
+  overflow: auto;
+  font-size: 13px;
+  margin: 1.5rem 0;
+}
+
+.article-body code {
+  background: #2a2a2a;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+.article-end {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.article-end a {
+  padding: 10px 18px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journal-page {
+    padding: 1rem;
   }
 }

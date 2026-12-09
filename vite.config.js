@@ -9,6 +9,12 @@ export default defineConfig({
     port: 5000,
     open: true,
     origin: 'http://127.0.0.1:5000',
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8789',
+        changeOrigin: true,
+      },
+    },
   },
   preview: {
     host: '0.0.0.0',

@@ -32,6 +32,11 @@ function MobileNav() {
       path: "/projects",
     },
     {
+      id: 6,
+      text: "JOURNAL",
+      path: "/journal",
+    },
+    {
       id: 5,
       text: "CONTACT",
       path: "contact",
@@ -49,11 +54,11 @@ function MobileNav() {
     },
     closed: {
       opacity: 0.2,
-      transistion: { delay: 1.5, duration: 1.5 },
+      transition: { delay: 1.5, duration: 1.5 },
     },
     exit: {
       opacity: 1,
-      transistion: { ease: "easeInOut" },
+      transition: { ease: "easeInOut" },
     },
   };
 

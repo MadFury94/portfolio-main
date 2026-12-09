@@ -1,65 +1,6 @@
+import { useContent } from "../../content/ContentProvider";
 import { motion } from "framer-motion";
 import useAnimationHook from "../../components/useAnimationHook";
-
-// Experience data sourced directly from CV
-export const experienceData = [
-  {
-    id: 1,
-    jobTitle: "Web Developer & Project Manager",
-    company: "Yoodule",
-    employmentType: "contract",
-    isContract: true,
-    startDate: "2025-07",
-    endDate: "2026-06",
-    isCurrent: false,
-    location: "USA · Remote",
-    description:
-      "Translated high-level business goals into actionable technical documentation and project requirements for cross-functional teams. Authored internal workflows, system architectures, and engineering processes. Oversaw technical code reviews and release notes across WordPress, Next.js, and Shopify platforms.",
-    skills: ["WordPress", "Next.js", "Shopify", "Technical Documentation", "Project Management"],
-  },
-  {
-    id: 2,
-    jobTitle: "Fullstack WordPress Developer & Support Engineer",
-    company: "Daily Razor LLC",
-    employmentType: "full-time",
-    isContract: false,
-    startDate: "2024-08",
-    endDate: null,
-    isCurrent: true,
-    location: "Remote",
-    description:
-      "Develop and maintain WordPress websites for international clients. Build custom functionality, landing pages, and frontend features using WordPress, HTML, CSS, JavaScript, and PHP. Diagnose and resolve WordPress, hosting, DNS, SSL, and API issues. Optimize website performance through caching, CDN configuration, and database optimization.",
-    skills: ["WordPress", "PHP", "JavaScript", "HTML/CSS", "Cloudflare", "Git", "cPanel"],
-  },
-  {
-    id: 3,
-    jobTitle: "WordPress Developer / Technical Support Engineer",
-    company: "Solution Media Global LTD",
-    employmentType: "contract",
-    isContract: true,
-    startDate: "2024-06",
-    endDate: "2025-01",
-    isCurrent: false,
-    location: "Remote · Dubai",
-    description:
-      "Engineered and managed tailored web properties for international clients while providing technical guidance, documentation, and troubleshooting support. Improved UX and SEO through layout restructuring and core performance optimization. Worked with corporate stakeholders to refine site layouts.",
-    skills: ["WordPress", "PHP", "Technical SEO", "Performance Optimization", "Client Support"],
-  },
-  {
-    id: 4,
-    jobTitle: "Frontend Developer & UI/UX Project Lead",
-    company: "WildStream Music NG",
-    employmentType: "full-time",
-    isContract: false,
-    startDate: "2015-04",
-    endDate: "2022-01",
-    isCurrent: false,
-    location: "Abuja, Nigeria",
-    description:
-      "Coordinated the frontend execution and end-to-end design layout of a music-streaming platform, enabling upcoming artists to freely register and upload media. Collaborated with developers to ensure accurate implementation of design systems and layouts.",
-    skills: ["JavaScript", "React", "HTML5", "CSS3", "UI/UX Design", "Responsive Design"],
-  },
-];
 
 const typeColors = {
   "full-time": "bg-secondary dark:bg-white text-white dark:text-darkgrey",
@@ -79,6 +20,7 @@ const formatDate = (dateStr) => {
 };
 
 export const ExperienceTimeline = () => {
+  const { experience: experienceData } = useContent();
   return (
     <div className="relative pl-4">
       {/* vertical line */}

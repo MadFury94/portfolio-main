@@ -43,3 +43,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+.admin-access.txt
+.admin-secret.json
+/test-results/
+/playwright-report/
+
+/evidence/private-*

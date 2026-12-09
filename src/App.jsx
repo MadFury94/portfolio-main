@@ -3,20 +3,21 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Socials from "./components/Socials";
 import Footer from "./components/Footer";
-
 import MobileNav from "./components/MobileNav";
 const AboutPage = lazy(() => import("./pages/About/AboutPage"));
 const SkillsPage = lazy(() => import("./pages/Skills/SkillsPage"));
 const ExperiencePage = lazy(() => import("./pages/Experience/ExperiencePage"));
 const ProjectPage = lazy(() => import("./pages/Projects/ProjectPage"));
 const ContactPage = lazy(() => import("./pages/Contact/ContactPage"));
-
 const MobileAbout = lazy(() => import("./pages/About/MobileAbout"));
 const MobileProject = lazy(() => import("./pages/Projects/MobileProject"));
 const MobileSkills = lazy(() => import("./pages/Skills/MobileSkills"));
 const MobileExperience = lazy(() => import("./pages/Experience/MobileExperience"));
 const MobileContact = lazy(() => import("./pages/Contact/MobileContact"));
-
+const JournalPage = lazy(() => import("./pages/Journal/Journal").then(m => ({ default: m.Journal })));
+const JournalArticlePage = lazy(() => import("./pages/Journal/Journal").then(m => ({ default: m.JournalArticle })));
+const ProjectDetail = lazy(() => import("./pages/Projects/ProjectDetail"));
+const ProjectDetailPage = lazy(() => import("./pages/Projects/ProjectDetailPage"));
 import UseDarkmode from "./components/useDarkmode";
 import Error404 from "./pages/Error404";
 
@@ -30,64 +31,23 @@ function Loading() {
 
 function App() {
   const location = useLocation();
-
   return (
     <>
       {/* Large screen */}
-
       <div className="h-screen bg-resume overflow-y-scroll dark:bg-bgblack transition-colors duration-300 lg:block hidden">
         <div className="h-full flex items-center justify-center p-5 relative">
           <Navbar />
-          <div className="w-full h-full ">
+          <div className="w-full h-full">
             <Routes location={location} key={location.key}>
-              <Route
-                path="/"
-                element={
-                  <Suspense fallback={<Loading />}>
-                    <AboutPage />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="/skills"
-                element={
-                  <Suspense fallback={<Loading />}>
-                    <SkillsPage />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="/experience"
-                element={
-                  <Suspense fallback={<Loading />}>
-                    <ExperiencePage />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="/contact"
-                element={
-                  <Suspense fallback={<Loading />}>
-                    <ContactPage />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="/projects"
-                element={
-                  <Suspense fallback={<Loading />}>
-                    <ProjectPage />
-                  </Suspense>
-                }
-              />
-              <Route
-                path="*"
-                element={
-                  <Suspense fallback={<Loading />}>
-                    <Error404 />
-                  </Suspense>
-                }
-              />
+              <Route path="/" element={<Suspense fallback={<Loading />}><AboutPage /></Suspense>} />
+              <Route path="/skills" element={<Suspense fallback={<Loading />}><SkillsPage /></Suspense>} />
+              <Route path="/experience" element={<Suspense fallback={<Loading />}><ExperiencePage /></Suspense>} />
+              <Route path="/contact" element={<Suspense fallback={<Loading />}><ContactPage /></Suspense>} />
+              <Route path="/projects" element={<Suspense fallback={<Loading />}><ProjectPage /></Suspense>} />
+              <Route path="/projects/:id" element={<Suspense fallback={<Loading />}><ProjectDetailPage /></Suspense>} />
+              <Route path="/journal" element={<Suspense fallback={<Loading />}><JournalPage /></Suspense>} />
+              <Route path="/journal/:id" element={<Suspense fallback={<Loading />}><JournalArticlePage /></Suspense>} />
+              <Route path="*" element={<Suspense fallback={<Loading />}><Error404 /></Suspense>} />
             </Routes>
           </div>
           <div className="flex items-end h-full justify-between flex-col absolute right-0 p-5">
@@ -101,54 +61,15 @@ function App() {
       <div className="lg:hidden block min-h-screen bg-resume dark:bg-bgblack transition-colors duration-300">
         <MobileNav />
         <Routes>
-          <Route
-            path="/"
-            element={
-              <Suspense fallback={<Loading />}>
-                <MobileAbout />
-              </Suspense>
-            }
-          />
-          <Route
-            path="projects"
-            element={
-              <Suspense fallback={<Loading />}>
-                <MobileProject />
-              </Suspense>
-            }
-          />
-          <Route
-            path="skills"
-            element={
-              <Suspense fallback={<Loading />}>
-                <MobileSkills />
-              </Suspense>
-            }
-          />
-          <Route
-            path="experience"
-            element={
-              <Suspense fallback={<Loading />}>
-                <MobileExperience />
-              </Suspense>
-            }
-          />
-          <Route
-            path="contact"
-            element={
-              <Suspense fallback={<Loading />}>
-                <MobileContact />
-              </Suspense>
-            }
-          />
-          <Route
-            path="*"
-            element={
-              <Suspense fallback={<Loading />}>
-                <Error404 />
-              </Suspense>
-            }
-          />
+          <Route path="/" element={<Suspense fallback={<Loading />}><MobileAbout /></Suspense>} />
+          <Route path="projects" element={<Suspense fallback={<Loading />}><MobileProject /></Suspense>} />
+          <Route path="projects/:id" element={<Suspense fallback={<Loading />}><ProjectDetail /></Suspense>} />
+          <Route path="skills" element={<Suspense fallback={<Loading />}><MobileSkills /></Suspense>} />
+          <Route path="experience" element={<Suspense fallback={<Loading />}><MobileExperience /></Suspense>} />
+          <Route path="contact" element={<Suspense fallback={<Loading />}><MobileContact /></Suspense>} />
+          <Route path="journal" element={<Suspense fallback={<Loading />}><JournalPage /></Suspense>} />
+          <Route path="journal/:id" element={<Suspense fallback={<Loading />}><JournalArticlePage /></Suspense>} />
+          <Route path="*" element={<Suspense fallback={<Loading />}><Error404 /></Suspense>} />
         </Routes>
         <Footer />
       </div>

@@ -1,0 +1,386 @@
+{
+  "about": {
+    "name": "Brian Azukaeme",
+    "role": "WordPress Engineer / Full-Stack Developer / Technical Support Specialist",
+    "bio": "With over 8 years of experience building, debugging, and securing complex web platforms. I specialize in headless CMS architectures, pairing WordPress as a scalable content API with fast React and Next.js frontends. My work spans edge infrastructure configuration, Cloudflare deployments, technical SEO, and enterprise-level support engineering.",
+    "resumeUrl": "/Full-Stack WordPress Developer _ Technical Support Engineer .pdf",
+    "github": "https://github.com/madfury94",
+    "linkedin": "https://www.linkedin.com/in/azukaeme-brian-4329b0246/",
+    "twitter": "https://x.com/i_amfury",
+    "headline": "I build, troubleshoot & improve web applications.",
+    "intro": "I build WordPress applications, custom integrations and modern web experiences. I help teams diagnose complex technical issues, improve reliability and deliver better digital products.",
+    "availability": "Open to engineering & technical support roles",
+    "email": "",
+    "location": "Remote collaboration, worldwide"
+  },
+  "projects": [
+    {
+      "id": "ai-diagnostic-bridge",
+      "title": "AI Diagnostic Bridge",
+      "category": "WORDPRESS / CLOUD / AI",
+      "description": "Structured WordPress diagnostics. A clear path from a technical observation to a human-reviewed next step.",
+      "technologies": "PHP, React, TypeScript, Cloudflare Workers, D1, Workers AI",
+      "imageUrl": "/work/diagnostic.jpg",
+      "viewLink": "",
+      "codeLink": "",
+      "role": "Full-stack engineering · AI-assisted development",
+      "problem": "Support work becomes harder when technical evidence is scattered across WordPress, server configuration, plugins and background tasks. A green HTTP response alone does not establish a healthy application.",
+      "approach": "Separate evidence collection from interpretation: a read-only WordPress plugin supplies bounded observations; an authenticated Worker connects them to a React dashboard. AI explains findings only when requested.",
+      "implementation": "Read-only PHP plugin with authenticated REST endpoints.\nReact dashboard for findings, plugins, site connections and operational monitoring.\nCloudflare Workers, D1 history, hourly diagnostics and separate scheduled availability checks.\nWorkers AI explanations with explicit review and correction.\nPHPUnit and Worker unit/runtime tests.",
+      "decisions": "The plugin does not repair or change WordPress. Tokens stay server-side; raw logs, credentials and customer data are excluded. Incomplete checks remain unknown, rather than being reported as healthy. AI output is a reviewable explanation, not permission to act.",
+      "contribution": "Implementation scope includes the diagnostic plugin, Worker API, React monitoring UI, authentication and test coverage. Development records explicitly document AI-assisted work and human review.",
+      "evidence": "Recorded validation on 15 October 2026: 96 PHP tests, 874 assertions and 106 Worker tests, plus TypeScript and dashboard build checks. These are dated repository records, not new runs performed for this portfolio. Static-analysis cleanup remains documented in the quality report.",
+      "architecture": "WordPress plugin: bounded observations\nAuthenticated Cloudflare Worker\nD1 scan history and scheduled monitoring\nReact dashboard\nWorkers AI: optional, human-reviewed explanations",
+      "imageCaption": "Actual compiled dashboard UI, captured locally with synthetic demonstration data. No client data or production results are shown.",
+      "secondaryImageUrl": "",
+      "secondaryImageCaption": "",
+      "published": true,
+      "featured": true
+    },
+    {
+      "id": "katalyst",
+      "title": "Katalyst",
+      "category": "WORDPRESS / GUTENBERG",
+      "description": "A custom WordPress application that gives editors control without giving up the design system.",
+      "technologies": "WordPress, PHP, Gutenberg, JavaScript, Vite, Cloudflare",
+      "imageUrl": "/work/katalyst.jpg",
+      "viewLink": "https://wp.katalyst.tech",
+      "codeLink": "",
+      "role": "WordPress application engineering",
+      "problem": "A polished frontend is only half of a CMS project. Editors also need to change content safely, while the application handles enquiries, services, projects and private documents.",
+      "approach": "Build an owned PHP theme with native Gutenberg content, content-only layout locks and live collections. Keep AI functionality in a separate plugin and sensitive integrations behind a Worker.",
+      "implementation": "Gutenberg-editable Home, About, Services, Works and Contact pages.\nCustom services, project collections, enquiries and client document access.\nTheme/editor styling with Vite and Tailwind.\nSeparate AI plugin with validated Worker-backed requests.\nGitHub Actions deployment, versioned releases and post-deployment smoke checks.",
+      "decisions": "Content migrations preserve existing edits, including intentionally empty pages. The application boundary is owned theme/plugin code; WordPress core, credentials and customer data are excluded from deployments. A file rollback does not undo a content migration.",
+      "contribution": "Custom theme and application features, Gutenberg editing experience, Cloudflare integration and deployment automation. The frontend design system builds on the existing Katalyst reference; this case study focuses on the engineering implementation.",
+      "evidence": "Repository evidence includes page-content regression checks, theme-feature checks, Worker tests and a production deployment workflow. The screenshot shows the actual public WordPress frontend. An authenticated Gutenberg editor screenshot is still to be added.",
+      "architecture": "Gutenberg: editor-owned content\nCustom PHP theme and feature modules\nWordPress REST / server-side integrations\nCloudflare Worker: AI and document services\nGitHub Actions: versioned deployment",
+      "imageCaption": "Actual application interface captured from its public URL. Capture date: December 2026.",
+      "secondaryImageUrl": "",
+      "secondaryImageCaption": "",
+      "published": true,
+      "featured": true
+    },
+    {
+      "id": "sureodds",
+      "title": "SureOdds",
+      "category": "FULL-STACK / HEADLESS CMS",
+      "description": "A sports publishing platform connecting editorial content, account flows and subscription access.",
+      "technologies": "Next.js, TypeScript, React, WordPress REST API",
+      "imageUrl": "/work/sureodds.jpg",
+      "viewLink": "https://sureodds.ng",
+      "codeLink": "",
+      "role": "Full-stack application development",
+      "problem": "Sports content, account access and subscription-only experiences need to work together without coupling every frontend view to the CMS implementation.",
+      "approach": "Use a typed Next.js frontend with headless WordPress content and dedicated server-side modules for authentication, subscription settings and integrations.",
+      "implementation": "Next.js App Router and TypeScript components.\nHeadless WordPress content and account integrations.\nSports editorial pages, shared content and subscription access controls.\nRegistration and subscription screens.\nRoute metadata and sitemap generation.",
+      "decisions": "Keep subscription and account logic in server-side modules; render clear access states in the frontend. Treat a subscription interface as implementation evidence, not proof of successful payment or commercial performance.",
+      "contribution": "Frontend components, typed application routes, WordPress integration and account/subscription flows.",
+      "evidence": "Source review confirms content adapters, authentication modules, subscription access checks, metadata and sitemap routes. Payment settlement, subscriber counts and business outcomes were not independently verified for this case study.",
+      "architecture": "Next.js / React frontend\nServer-side account and subscription modules\nHeadless WordPress REST API\nEditorial content and user records",
+      "imageCaption": "Actual application interface captured from its public URL. Capture date: December 2026.",
+      "secondaryImageUrl": "",
+      "secondaryImageCaption": "",
+      "published": true,
+      "featured": true
+    },
+    {
+      "id": "cognigym",
+      "title": "CogniGym",
+      "category": "REACT / INTERACTIVE LEARNING",
+      "description": "An interactive rhythm experience that brings precise audio timing and responsive feedback into the browser.",
+      "technologies": "React, Next.js, TypeScript, Web Audio API",
+      "imageUrl": "/work/cognigym.jpg",
+      "viewLink": "https://cogniskillsleh.com/cognigym-test",
+      "codeLink": "",
+      "role": "Volunteer engineering · CogniSkills Hub",
+      "problem": "Interactive rhythm tasks need more than visual animation: audio timing, user input and feedback must stay coordinated in a browser environment.",
+      "approach": "Build React-based activities with a dedicated Web Audio timing layer, explicit start controls and feedback for timing and direction.",
+      "implementation": "AudioContext initialization and browser audio support handling.\nRhythm and direction inputs with timing feedback.\nLevel progression and session results.\nA Next.js interface within the CogniSkills Hub.",
+      "decisions": "Start audio through a deliberate user interaction to respect browser playback rules. Separate timing feedback from progression logic. Interaction results are application feedback, not a clinical assessment or a claim of therapeutic benefit.",
+      "contribution": "React interaction design and implementation, Web Audio integration and responsive learning interfaces in a volunteer context.",
+      "evidence": "The local source includes CognitiveBeatEngine and BeatRunner components, timing calculations, input handling and progression logic. The case study describes software behavior; it does not claim clinical efficacy.",
+      "architecture": "User input and explicit start\nReact activity state\nWeb Audio timing\nFeedback and progression",
+      "imageCaption": "Actual application interface captured from its public URL. Capture date: December 2026.",
+      "secondaryImageUrl": "",
+      "secondaryImageCaption": "",
+      "published": true,
+      "featured": false
+    },
+    {
+      "id": "shopify-yoodule",
+      "title": "Shopify Development — Yoodule",
+      "category": "E-COMMERCE / TECHNICAL SUPPORT",
+      "description": "Storefront development and technical support across Shopify workflows.",
+      "technologies": "Shopify, HTML, CSS, JavaScript",
+      "imageUrl": "",
+      "viewLink": "",
+      "codeLink": "",
+      "role": "Client / collaborative work",
+      "problem": "Client project details and permission to publish are still needed.",
+      "approach": "",
+      "implementation": "",
+      "decisions": "",
+      "contribution": "",
+      "evidence": "Awaiting a permitted store URL, screenshots and a precise contribution summary.",
+      "architecture": "",
+      "imageCaption": "",
+      "secondaryImageUrl": "",
+      "secondaryImageCaption": "",
+      "published": false,
+      "featured": false
+    }
+  ],
+  "skills": [
+    {
+      "id": "4e9bd2f0-ed45-430c-b609-137405ff1d34",
+      "name": "React",
+      "color": "#60DAFB"
+    },
+    {
+      "id": "7e62b68e-12f6-4270-bd9a-17ec0a680c28",
+      "name": "Next.js",
+      "color": "#111111"
+    },
+    {
+      "id": "59fbe1ca-c70b-41f3-93ca-b5349c278651",
+      "name": "WordPress",
+      "color": "#2995BE"
+    },
+    {
+      "id": "15fd8209-152a-4e5d-b321-c3f685841be7",
+      "name": "PHP",
+      "color": "#8892BE"
+    },
+    {
+      "id": "8c7deadd-a82b-475e-ad7b-bdacb5f8d05a",
+      "name": "TypeScript",
+      "color": "#3074C0"
+    },
+    {
+      "id": "4e99bcd2-0792-4132-83af-35c468e7fe4f",
+      "name": "JavaScript",
+      "color": "#F7DF1E"
+    },
+    {
+      "id": "6a908ede-9d45-44bf-8a0f-0a12dd22a4f3",
+      "name": "Tailwind",
+      "color": "#07B7D4"
+    },
+    {
+      "id": "c9b1eeef-d496-4b2b-8273-5992970a86c3",
+      "name": "Cloudflare",
+      "color": "#F48120"
+    },
+    {
+      "id": "8397a1f0-78c7-461e-b396-8f6ed8d05788",
+      "name": "HTML5",
+      "color": "#F16529"
+    },
+    {
+      "id": "64190f07-ec26-49a9-a26a-3f3ffb4e6bb5",
+      "name": "CSS3",
+      "color": "#2965F1"
+    },
+    {
+      "id": "13aa4ddb-ced4-4d60-972f-30aa0e0000e1",
+      "name": "Sass",
+      "color": "#C76494"
+    },
+    {
+      "id": "45b145b6-cc3e-41a3-ab52-a1229cb4503e",
+      "name": "Git",
+      "color": "#F05032"
+    }
+  ],
+  "experience": [
+    {
+      "id": "1",
+      "jobTitle": "Web Developer & Project Manager",
+      "company": "Yoodule",
+      "employmentType": "contract",
+      "isContract": true,
+      "startDate": "2025-07",
+      "endDate": "2026-06",
+      "isCurrent": false,
+      "location": "USA · Remote",
+      "description": "Translated high-level business goals into actionable technical documentation and project requirements for cross-functional teams. Authored internal workflows, system architectures, and engineering processes. Oversaw technical code reviews and release notes across WordPress, Next.js, and Shopify platforms.",
+      "skills": [
+        "WordPress",
+        "Next.js",
+        "Shopify",
+        "Technical Documentation",
+        "Project Management"
+      ]
+    },
+    {
+      "id": "2",
+      "jobTitle": "Fullstack WordPress Developer & Support Engineer",
+      "company": "Daily Razor LLC",
+      "employmentType": "full-time",
+      "isContract": false,
+      "startDate": "2024-08",
+      "endDate": "",
+      "isCurrent": true,
+      "location": "Remote",
+      "description": "Develop and maintain WordPress websites for international clients. Build custom functionality, landing pages, and frontend features using WordPress, HTML, CSS, JavaScript, and PHP. Diagnose and resolve WordPress, hosting, DNS, SSL, and API issues. Optimize website performance through caching, CDN configuration, and database optimization.",
+      "skills": [
+        "WordPress",
+        "PHP",
+        "JavaScript",
+        "HTML/CSS",
+        "Cloudflare",
+        "Git",
+        "cPanel"
+      ]
+    },
+    {
+      "id": "3",
+      "jobTitle": "WordPress Developer / Technical Support Engineer",
+      "company": "Solution Media Global LTD",
+      "employmentType": "contract",
+      "isContract": true,
+      "startDate": "2024-06",
+      "endDate": "2025-01",
+      "isCurrent": false,
+      "location": "Remote · Dubai",
+      "description": "Engineered and managed tailored web properties for international clients while providing technical guidance, documentation, and troubleshooting support. Improved UX and SEO through layout restructuring and core performance optimization. Worked with corporate stakeholders to refine site layouts.",
+      "skills": [
+        "WordPress",
+        "PHP",
+        "Technical SEO",
+        "Performance Optimization",
+        "Client Support"
+      ]
+    },
+    {
+      "id": "4",
+      "jobTitle": "Frontend Developer & UI/UX Project Lead",
+      "company": "WildStream Music NG",
+      "employmentType": "full-time",
+      "isContract": false,
+      "startDate": "2015-04",
+      "endDate": "2022-01",
+      "isCurrent": false,
+      "location": "Abuja, Nigeria",
+      "description": "Coordinated the frontend execution and end-to-end design layout of a music-streaming platform, enabling upcoming artists to freely register and upload media. Collaborated with developers to ensure accurate implementation of design systems and layouts.",
+      "skills": [
+        "JavaScript",
+        "React",
+        "HTML5",
+        "CSS3",
+        "UI/UX Design",
+        "Responsive Design"
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "authentication-boundary",
+      "title": "When a missing header looked like a successful request",
+      "category": "API AUTHENTICATION",
+      "summary": "A PHP error returned HTTP 200. Checking the response body revealed an authentication boundary failure.",
+      "symptoms": "A request without an Authorization header produced a PHP TypeError, while the local debug response misleadingly reported HTTP 200.",
+      "investigation": "Reproduced the unauthenticated request and traced the header value into the authentication reader. WordPress can return null for a missing header.",
+      "rootCause": "The authentication reader passed a null header to trim(), producing a TypeError before the intended authorization rejection.",
+      "solution": "Normalize a missing header to an empty string so the normal rejection path can return a generic authentication error.",
+      "verification": "Local missing-header and invalid-token requests returned HTTP 401. Regression coverage expanded to malformed, revoked, regenerated and rate-limited credentials.",
+      "context": "Documented development investigation · AI-assisted work, September 2026. Not a client-impact or independent troubleshooting claim.",
+      "published": true
+    },
+    {
+      "id": "503-monitoring",
+      "title": "Proving outage alerts beyond a successful deployment",
+      "category": "MONITORING & HTTP 503",
+      "summary": "Followed scheduled execution, stored evidence and delivery separately to verify an outage-monitoring workflow.",
+      "symptoms": "A deliberate HTTP failure did not initially produce an outage email, despite a deployed Worker and configured schedule.",
+      "investigation": "Compared scheduled invocation history, stored availability state and notification records before attributing the failure to the email provider. The early records showed no scheduled availability execution.",
+      "rootCause": "The original scheduler interruption was not conclusively explained. The available evidence showed that notification creation had not been reached, rather than proving an email-delivery fault.",
+      "solution": "Added structured scheduling observations, tested the scheduled handler and verified a healthy scheduled check before the controlled HTTP 503 exercise.",
+      "verification": "Dated records show failed checks at 09:35 and 09:40 UTC on 15 October 2026, outage email acceptance and user-confirmed receipt. Recovery was recorded at 09:45; recovery-email inbox receipt was not separately confirmed.",
+      "context": "Controlled monitoring exercise · anonymised. This does not establish the cause of an earlier client outage, guaranteed detection time, or end-to-end checkout health.",
+      "published": true
+    },
+    {
+      "id": "database-connection",
+      "title": "WordPress database connection failure",
+      "category": "DATABASE TROUBLESHOOTING",
+      "summary": "Draft: add a verified incident before publishing.",
+      "symptoms": "",
+      "investigation": "",
+      "rootCause": "",
+      "solution": "",
+      "verification": "",
+      "context": "Awaiting an actual incident account. Existing records do not establish a database connection failure or its root cause.",
+      "published": false
+    }
+  ],
+  "workflow": [
+    {
+      "id": "plan",
+      "title": "Understand the problem",
+      "description": "Clarify requirements, reproduce the issue and write down what success looks like."
+    },
+    {
+      "id": "build",
+      "title": "Build in small steps",
+      "description": "Use Git branches, focused changes and reviewable implementation decisions."
+    },
+    {
+      "id": "test",
+      "title": "Verify the behavior",
+      "description": "Check APIs, automate regressions and test the actual browser experience."
+    },
+    {
+      "id": "ship",
+      "title": "Deploy with confidence",
+      "description": "Build production assets, check deployments and keep a recovery path."
+    },
+    {
+      "id": "maintain",
+      "title": "Keep it dependable",
+      "description": "Monitor, document handoffs and turn recurring issues into better checks."
+    }
+  ],
+  "services": [
+    {
+      "id": "wordpress",
+      "title": "WordPress engineering",
+      "description": "Custom themes, Gutenberg experiences, plugins and secure integrations built around how people actually use the CMS."
+    },
+    {
+      "id": "fullstack",
+      "title": "Full-stack applications",
+      "description": "React and Next.js frontends, typed APIs and Cloudflare backends that connect content with useful product experiences."
+    },
+    {
+      "id": "support",
+      "title": "Technical troubleshooting",
+      "description": "Structured investigation across WordPress, hosting, APIs and background tasks, with clear findings and verified next steps."
+    }
+  ],
+  "schemaVersion": 3,
+  "posts": [
+    {
+      "id": "read-only-diagnostics",
+      "title": "Why the diagnostic bridge observes before it explains",
+      "summary": "The boundary between deterministic WordPress evidence, AI interpretation and a human decision to act.",
+      "projectId": "ai-diagnostic-bridge",
+      "status": "note",
+      "date": "2026-12-09",
+      "coverUrl": "/work/diagnostic.jpg",
+      "published": true,
+      "body": "## Start with an observation\n\nAI Diagnostic Bridge keeps evidence collection separate from interpretation. The WordPress plugin reports bounded observations about the site; it does not change settings, update plugins or repair a database.\n\nThat distinction matters in support work. A successful HTTP request is not proof that a site is healthy, and an unavailable evidence source is not a clean result.\n\n## Keep the sensitive boundary on the server\n\nThe diagnostic credential belongs in the server-side integration. The dashboard uses its own authenticated session rather than exposing the WordPress token to browser code. Raw log lines and customer records are excluded from the diagnostic contract.\n\n## Use AI as a reviewable second opinion\n\nThe separate Cloudflare Worker provides explanations on request. The dashboard supports reviewing and correcting those explanations. A suggested next step still needs human verification; it is not an instruction for the plugin to change a live site.\n\n## What this write-up represents\n\nThis note describes the implementation found in the project source and development records. It is not a claim of autonomous repair, measured time savings or a new production incident. The dashboard image uses the actual compiled interface with synthetic demonstration data.\n\n[Read the full engineering case study](/projects/ai-diagnostic-bridge)."
+    },
+    {
+      "id": "gutenberg-content-ownership",
+      "title": "Making the editing experience part of the product",
+      "summary": "How Katalyst gives editors control over page content while retaining a coherent WordPress design system.",
+      "projectId": "katalyst",
+      "status": "note",
+      "date": "2026-12-09",
+      "coverUrl": "/work/katalyst.jpg",
+      "published": true,
+      "body": "## The frontend is only half the CMS\n\nA custom site needs to work for the person editing it as well as the person viewing it. Katalyst uses native Gutenberg content for its main pages, with named sections and content-only layout locks.\n\nEditors can change text, links and images within the intended layout. Services and projects remain live collections, rather than copies of the same content embedded in multiple places.\n\n## Preserve deliberate edits\n\nThe page-content migration is designed to preserve saved edits, including intentionally empty pages. Shared starter sections are copied where independent editing is expected, so changing one page does not unexpectedly change another.\n\n## Separate code rollback from content recovery\n\nVersioned code releases provide a deployment recovery path, but rolling back theme files does not reverse a database content migration. The repository documentation makes that distinction explicit and calls for content backups or revisions.\n\n## Evidence and scope\n\nThese decisions are reflected in the theme source, page-content regression scripts and deployment workflow. The public screenshot shows the actual WordPress frontend; an authenticated editor screenshot is still pending.\n\n[Explore the Katalyst implementation](/projects/katalyst)."
+    }
+  ]
+}
