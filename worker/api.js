@@ -151,7 +151,10 @@ export default {
           const buffer = await file.arrayBuffer();
           const bytes = new Uint8Array(buffer);
           let binary = "";
-          for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+          const chunk = 8192;
+          for (let i = 0; i < bytes.length; i += chunk) {
+            binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+          }
           const base64 = btoa(binary);
           const filename = file.name.replace(/[^a-zA-Z0-9.\-_ ]/g, "");
           await env.DB.prepare(
@@ -192,7 +195,7 @@ export default {
         const binary = atob(row.data);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-        return new Response(bytes, {
+        return new Response(bytes.buffer, {
           headers: {
             "Content-Type": "application/pdf",
             "Content-Disposition": `inline; filename="${row.filename}"`,
