@@ -404,7 +404,7 @@
       "description": "Structured investigation across WordPress, hosting, APIs and background tasks, with clear findings and verified next steps."
     }
   ],
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "posts": [
     {
       "id": "read-only-diagnostics",
