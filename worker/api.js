@@ -62,7 +62,7 @@ async function body(request) {
 export default {
   async fetch(request, env) {
     const { pathname, origin } = new URL(request.url);
-    if (pathname != "/api" && !pathname.startsWith("/api/"))
+    if (pathname !== "/resume.pdf" && pathname != "/api" && !pathname.startsWith("/api/"))
       return env.ASSETS.fetch(request);
     if (pathname === "/api/health" && request.method === "GET")
       return json({ status: "ok" });
@@ -150,6 +150,8 @@ export default {
             return json({ error: "Only PDF files are accepted." }, 400);
           const buffer = await file.arrayBuffer();
           const bytes = new Uint8Array(buffer);
+          if (new TextDecoder().decode(bytes.subarray(0, 5)) !== "%PDF-")
+            return json({ error: "The uploaded file is not a valid PDF." }, 400);
           let binary = "";
           const chunk = 8192;
           for (let i = 0; i < bytes.length; i += chunk) {
@@ -160,7 +162,7 @@ export default {
           await env.DB.prepare(
             "INSERT OR REPLACE INTO resume_file(id, filename, data, updated_at) VALUES (1, ?, ?, CURRENT_TIMESTAMP)"
           ).bind(filename, base64).run();
-          return json({ ok: true, filename, url: "/resume.pdf" });
+          return json({ ok: true, filename, url: "/api/resume.pdf" });
         }
         if (pathname === "/api/admin/content" && request.method === "PUT") {
           let input, content;
@@ -189,13 +191,15 @@ export default {
         }
         return json({ error: "Not found" }, 404);
       }
-      if (pathname === "/resume.pdf") {
+      if (["/resume.pdf", "/api/resume.pdf"].includes(pathname)) {
+        if (![ "GET", "HEAD" ].includes(request.method))
+          return json({ error: "Method not allowed" }, 405, { Allow: "GET, HEAD" });
         const row = await env.DB.prepare("SELECT filename, data FROM resume_file WHERE id=1").first();
         if (!row) return new Response("No resume uploaded", { status: 404 });
         const binary = atob(row.data);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-        return new Response(bytes.buffer, {
+        return new Response(request.method === "HEAD" ? null : bytes.buffer, {
           headers: {
             "Content-Type": "application/pdf",
             "Content-Disposition": `inline; filename="${row.filename}"`,

@@ -1,4 +1,4 @@
-﻿import test from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
@@ -259,3 +259,45 @@ test("invalid published content does not overwrite saved data", async () => {
  const c=structuredClone(defaults);Object.assign(c.posts[0],change);assert.throws(()=>validateContent(c));
  }
  });
+
+test("resume uploads require authentication and return the original PDF bytes", async () => {
+  const { env, req, sql } = setup();
+  sql.exec("CREATE TABLE resume_file(id INTEGER PRIMARY KEY,filename TEXT,data TEXT,updated_at TEXT)");
+  assert.equal((await api.fetch(req('/resume.pdf'), env)).status, 404);
+  const login = await api.fetch(req('/api/admin/login', 'POST', {password:env.ADMIN_PASSWORD}), env);
+  const token = login.headers.get('Set-Cookie').split(';')[0];
+  const bytes = new Uint8Array([...new TextEncoder().encode('%PDF-1.7\n'), 0, 128, 255, 10, ...new TextEncoder().encode('%%EOF')]);
+  const upload = (data, cookie = token) => {
+    const form = new FormData();
+    form.set('file', new Blob([data], {type:'application/pdf'}), 'Brian CV.pdf');
+    return api.fetch(new Request('https://portfolio.test/api/admin/upload-resume', {method:'POST', headers:{Origin:'https://portfolio.test',Cookie:cookie},body:form}), env);
+  };
+  assert.equal((await upload(bytes, '')).status, 401);
+  assert.equal((await upload('<html>Not a PDF</html>')).status, 400);
+  const uploaded = await upload(bytes);
+  assert.equal(uploaded.status, 200);
+  assert.equal((await uploaded.json()).url, '/api/resume.pdf');
+  const response = await api.fetch(req('/api/resume.pdf'), env);
+  assert.equal(response.headers.get('Content-Type'), 'application/pdf');
+  assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  assert.deepEqual(new Uint8Array(await response.arrayBuffer()), bytes);
+  const legacy = await api.fetch(req('/resume.pdf'), env);
+  assert.deepEqual(new Uint8Array(await legacy.arrayBuffer()), bytes);
+  const head = await api.fetch(req('/api/resume.pdf','HEAD'), env);
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+});
+
+test("version 4 migration adds missing projects and preserves published edits", async () => {
+  const { upgradeContent } = await import('../shared/content.js');
+  const existing = structuredClone(defaults);
+  existing.schemaVersion = 3;
+  existing.projects = existing.projects.slice(0,4);
+  existing.projects[0].description = 'Admin-edited description';
+  const upgraded = upgradeContent(existing, defaults);
+  assert.equal(upgraded.schemaVersion, 4);
+  assert.equal(upgraded.projects[0].description, 'Admin-edited description');
+  assert.ok(upgraded.projects.some(p => p.id === 'einao-react'));
+  assert.ok(upgraded.projects.some(p => p.id === 'einao'));
+  assert.deepEqual(upgradeContent(upgraded, defaults), upgraded);
+});

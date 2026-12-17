@@ -10,6 +10,7 @@ export default defineConfig({
     open: true,
     origin: 'http://127.0.0.1:5000',
     proxy: {
+      '/resume.pdf': { target: 'http://127.0.0.1:8789', changeOrigin: true },
       '/api': {
         target: 'http://127.0.0.1:8789',
         changeOrigin: true,

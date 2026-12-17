@@ -24,7 +24,7 @@ export class PortfolioStore extends DurableObject {
     );
     const stored = sql.exec("SELECT data FROM portfolio WHERE id=1").toArray()[0];
     const current = JSON.parse(stored.data);
-    if (current.schemaVersion !== 3) {
+    if (current.schemaVersion !== 4) {
       sql.exec("UPDATE portfolio SET data=?,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE id=1",JSON.stringify(upgradeContent(current, defaults)));
     }
     this.db = {

@@ -1,4 +1,4 @@
-﻿import React,{useEffect,useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import './admin.css';
 
 function ResumeUpload({onChange}) {
@@ -14,8 +14,8 @@ function ResumeUpload({onChange}) {
       const res = await fetch('/api/admin/upload-resume', {method:'POST', body:form});
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Upload failed');
-      onChange('resumeUrl', '/resume.pdf');
-      setMsg('✓ Uploaded. Resume URL set to /resume.pdf — publish to save.');
+      onChange('resumeUrl', data.url);
+      setMsg('✓ Uploaded. Resume URL set to /api/resume.pdf — publish to save.');
     } catch(err) {
       setMsg('✗ ' + err.message);
     } finally {

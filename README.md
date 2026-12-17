@@ -1,4 +1,4 @@
-﻿# Brian portfolio and admin dashboard
+# Brian portfolio and admin dashboard
 
 React/Vite portfolio with a Cloudflare Worker API and persistent SQLite storage
 in a dedicated Durable Object. WordPress is no longer required.
@@ -14,9 +14,9 @@ public website. Unsaved edits exist only in the current browser tab; closing or
 reloading that tab discards them. The editor warns before leaving with changes.
 
 Project screenshots accept HTTPS URLs or existing local asset paths. Resume
-accepts an HTTPS URL or local PDF path. File uploads are not implemented.
+accepts an HTTPS URL, local PDF path, or PDF upload (up to 5 MB). Uploaded PDFs are served at `/api/resume.pdf` (the old `/resume.pdf` URL redirects there); publish changes to save the link.
 
-Existing biography, skills and experience are preserved. The schema upgrade adds source-backed project case studies and two editable journal notes once. Later deployments do not overwrite edits. The seed is `shared/default-content.json`.
+Existing biography, skills and experience are preserved. The schema upgrade adds source-backed project case studies and two editable journal notes once. Version 4 adds missing seed projects while preserving existing project edits. Local admin edits stay in local storage; publish those edits in the production admin to update the live site. Later deployments do not overwrite edits. The seed is `shared/default-content.json`.
 
 ## Development
 
